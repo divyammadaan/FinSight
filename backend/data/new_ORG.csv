@@ -1,0 +1,40 @@
+zone,branch,branch_name,zonal_head,cm_id,circle_manager,actual_state,zh_id
+South,001:Bengaluru East,Bengaluru East,Sanjay Prasad,27,Pankaj Pandey,Karnataka,715
+South,002:Chennai Central,Chennai Central,Meena Prasad,8,Pankaj Sharma,Tamil Nadu,102
+South,003:Hyderabad Kukatpally,Hyderabad Kukatpally,Anita Jha,17,Sanjay Rao,Telangana,421
+West,004:Pune Hadapsar,Pune Hadapsar,Vikram Tiwari,35,Amit Pandey,Maharashtra,448
+West,005:Mumbai Andheri,Mumbai Andheri,Pankaj Kumar,30,Mahesh Gupta,Maharashtra,968
+West,006:Ahmedabad East,Ahmedabad East,Anita Sharma,32,Deepak Mishra,Gujarat,535
+North,007:Jaipur Malviya,Jaipur Malviya,Anita Pandey,15,Rajesh Mishra,Rajasthan,630
+North,008:Jodhpur,Jodhpur,Sanjay Tiwari,10,Arun Das,Rajasthan,737
+North,009:Udaipur,Udaipur,Anita Tiwari,26,Rakesh Pandey,Rajasthan,658
+North,010:Kota,Kota,Anita Rao,18,Sanjay Verma,Rajasthan,543
+North,012:Lucknow,Lucknow,Meena Pandey,17,Mahesh Prasad,Uttar Pradesh,601
+North,013:Kanpur,Kanpur,Anita Rao,21,Rajesh Verma,Uttar Pradesh,671
+North,014:Varanasi,Varanasi,Deepak Das,31,Arun Tiwari,Uttar Pradesh,287
+North,015:Gorakhpur,Gorakhpur,Sanjay Prasad,29,Arun Singh,Uttar Pradesh,865
+North,016:Allahabad,Allahabad,Vikram Mishra,8,Sanjay Prasad,Uttar Pradesh,912
+North,017:Agra,Agra,Sunita Singh,38,Mahesh Jha,Uttar Pradesh,105
+Central,019:Bhopal,Bhopal,Sunil Das,33,Vikram Mishra,Madhya Pradesh,702
+Central,020:Indore,Indore,Rakesh Mishra,25,Deepak Rao,Madhya Pradesh,413
+Central,021:Jabalpur,Jabalpur,Rajesh Sharma,23,Amit Kumar,Madhya Pradesh,498
+Central,022:Gwalior,Gwalior,Geeta Das,21,Rakesh Das,Madhya Pradesh,435
+Central,024:Raipur,Raipur,Mahesh Singh,28,Deepak Prasad,Chhattisgarh,705
+Central,025:Bilaspur,Bilaspur,Sunil Jha,26,Amit Pandey,Chhattisgarh,827
+East,027:Deogarh,Deogarh,Amit Das,2,Sanjay Das,Odisha,988
+East,028:Cuttack,Cuttack,Rakesh Singh,18,Vikram Rao,Odisha,777
+East,029:Bhubaneswar,Bhubaneswar,Kavita Verma,17,Mahesh Singh,Odisha,291
+East,030:Rourkela,Rourkela,Meena Singh,29,Deepak Das,Odisha,433
+East,032:Patna Central,Patna Central,Sanjay Prasad,30,Rajesh Sharma,Bihar,336
+East,033:Gaya,Gaya,Mahesh Kumar,36,Vikram Gupta,Bihar,460
+East,034:Muzaffarpur,Muzaffarpur,Sanjay Mishra,37,Rakesh Pandey,Bihar,833
+East,035:Bhagalpur,Bhagalpur,Deepak Jha,17,Vikram Sharma,Bihar,669
+East,036:Darbhanga,Darbhanga,Amit Gupta,7,Vikram Jha,Bihar,839
+East,037:Purnea,Purnea,Vikram Verma,17,Vikram Verma,Bihar,422
+East,039:Ranchi East,Ranchi East,Rekha Kumar,2,Amit Prasad,Jharkhand,158
+East,040:Bokaro,Bokaro,Sunita Gupta,40,Sunil Mishra,Jharkhand,898
+East,041:Dhanbad,Dhanbad,Arun Mishra,8,Arun Jha,Jharkhand,573
+East,043:Giridih,Giridih,Kavita Verma,28,Mahesh Kumar,Jharkhand,936
+North,044:Mungra Badshahpur,Mungra Badshahpur,Sanjay Verma,38,Arun Gupta,Uttar Pradesh,886
+East,045:Hazaribagh,Hazaribagh,Amit Tiwari,8,Vikram Mishra,Jharkhand,215
+North East,046:Guwahati,Guwahati,Sunita Mishra,28,Rakesh Kumar,Assam,763

@@ -36,7 +36,7 @@ export default function TSP() {
       // backend expects branch suffix maybe; send only part after colon if present
       const branchParam = selectedBranch.includes(":") ? selectedBranch.split(":")[1] : selectedBranch;
       const response = await fetch(
-        `http://127.0.0.1:8080/api/planning/route?branch=${encodeURIComponent(branchParam)}&num_clients=${visitCount}`
+        `/api/planning/route?branch=${encodeURIComponent(branchParam)}&num_clients=${visitCount}`
       );
 
       if (!response.ok) {

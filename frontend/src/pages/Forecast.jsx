@@ -462,7 +462,7 @@ const Forecast = () => {
         // --- CASE 2: Fetch REAL data from API ---
         console.log(`Fetching data for ${id} from ${apiEndpoint}`);
 
-        const API_HOST = "http://127.0.0.1:8080";
+        const API_HOST = ""; // same origin: /api is proxied (Vite locally, Vercel in production)
 
         const response = await fetch(`${API_HOST}${apiEndpoint}`);
         if (!response.ok) {

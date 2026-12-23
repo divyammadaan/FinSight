@@ -12,8 +12,14 @@ import mysql.connector
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # backend/
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
-# Local dev DB config (keep in sync with backend/api/routes.py)
-DB_CONFIG = dict(host="localhost", user="root", password="1234", database="FinSight")
+# DB config comes from the same environment variables as backend/db.py
+DB_CONFIG = dict(
+    host=os.getenv("DB_HOST", "localhost"),
+    port=int(os.getenv("DB_PORT", "3306")),
+    user=os.getenv("DB_LOAD_USER", os.getenv("DB_USER", "root")),
+    password=os.getenv("DB_LOAD_PASSWORD", os.getenv("DB_PASSWORD", "1234")),
+    database=os.getenv("DB_NAME", "FinSight"),
+)
 
 conn = mysql.connector.connect(**DB_CONFIG, autocommit=False)
 cursor = conn.cursor()
@@ -28,6 +34,17 @@ date_cols = [
 
 
 def ensure_schema():
+    # Create every table from backend/schema.sql (safe to re-run).
+    with open(os.path.join(BASE_DIR, "schema.sql")) as f:
+        statements = [st.strip() for st in f.read().split(";") if st.strip()]
+    for st in statements:
+        body = "\n".join(l for l in st.splitlines() if not l.strip().startswith("--")).strip()
+        if body:
+            cursor.execute(body)
+    conn.commit()
+
+
+def _legacy_group_schema():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS group_ (
             id INT PRIMARY KEY,

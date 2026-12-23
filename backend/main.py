@@ -6,6 +6,7 @@
 # -----------------------------------------------
 
 from fastapi import FastAPI
+from settings import CORS_ORIGINS
 from api import routes as financial_router
 from fastapi.middleware.cors import CORSMiddleware  # <-- 1. IMPORT THIS
 
@@ -19,8 +20,8 @@ origins = ["*"]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Frontend URL
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials="*" not in CORS_ORIGINS,
     allow_methods=["*"],  # Allow all HTTP methods
     allow_headers=["*"],  # Allow all headers
 )

@@ -110,6 +110,9 @@ const handleSubmit = async (e) => {
           <p className="mt-2 text-sm text-slate-600">
             Sign in to access your microfinance dashboard
           </p>
+          <p className="mt-2 text-xs text-slate-500">
+            Demo login: <span className="font-mono">admin</span> / <span className="font-mono">admin123</span> (synthetic data)
+          </p>
         </div>
       </div>
 

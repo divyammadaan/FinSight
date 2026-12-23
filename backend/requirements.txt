@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+mysql-connector-python>=8.3
+python-jose[cryptography]>=3.3
+python-multipart>=0.0.9
+pandas>=2.2,<3
+numpy>=2.0,<2.3  # Prophet logistic models break on numpy 2.4
+prophet>=1.1.5,<1.2
+requests>=2.31
+polyline>=2.0

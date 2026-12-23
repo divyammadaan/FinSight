@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Query
-from mysql.connector import connect
+from db import get_conn
+from settings import SECRET_KEY, ALGORITHM, GOOGLE_MAPS_API_KEY, DEMO_ADMIN_USER, DEMO_ADMIN_PASSWORD
 from datetime import datetime, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
@@ -16,7 +17,7 @@ from ai_modules.route_optimizer import optimize_route_greedy, generate_mock_coor
 router = APIRouter()
 
 # --- CONFIG ---
-GOOGLE_MAPS_API_KEY = 'AIzaSyDTlQ77xLDt5noMuczG8mrhoWr5vDLd7-g'
+# GOOGLE_MAPS_API_KEY now comes from the environment (see settings.py)
 
 # ==========================================
 # 1. BASIC DATA ROUTES (KPIs, Login, Auth)
@@ -32,12 +33,7 @@ def get_kpis(
         branch = user["branch"]
 
     try:
-        conn = connect(
-            host="localhost",
-            user="root",
-            password="1234",
-            database="FinSight"
-        )
+        conn = get_conn()
         cursor = conn.cursor(dictionary=True)
 
         # --- 1. Totals ---
@@ -168,12 +164,7 @@ def get_delinquency(user=Depends(get_current_user)):
     # ... (delinquency logic) ...
     branch = user["branch"] if user["role"] != "admin" else None
     try:
-        conn = connect(
-            host="localhost",
-            user="root",
-            password="1234",
-            database="FinSight"
-        )
+        conn = get_conn()
         cursor = conn.cursor(dictionary=True)
 
         # Step 1: Get max dpd_days to scale
@@ -278,25 +269,18 @@ def get_delinquency(user=Depends(get_current_user)):
 def get_branches():
     # ... (branches logic) ...
     try:
-        conn = connect(
-            host="localhost",
-            user="root",
-            password="1234",
-            database="FinSight"
-        )
+        conn = get_conn()
         cursor = conn.cursor(dictionary=True)
         cursor.execute("SELECT DISTINCT SUBSTRING_INDEX(Branch, ':', -1) AS branch, Zonal_Head as zonal_head FROM org")
         return cursor.fetchall()
     except Exception as e:
         return {"error": str(e)}
 
-SECRET_KEY = "your-secret-key"
-ALGORITHM = "HS256"
 
 @router.post("/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends()):
     # ... (login logic) ...
-    conn = connect(host="localhost", user="root", password="1234", database="FinSight")
+    conn = get_conn()
     cursor = conn.cursor(dictionary=True)
     query = """
     SELECT SUBSTRING_INDEX(Branch, ':', -1) AS branch, Zonal_Head as zonal_head
@@ -307,7 +291,7 @@ def login(form_data: OAuth2PasswordRequestForm = Depends()):
     result = cursor.fetchone()
 
     if not result:
-        if form_data.username == "admin" and form_data.password == "admin123":
+        if form_data.username == DEMO_ADMIN_USER and form_data.password == DEMO_ADMIN_PASSWORD:
             result = {"zonal_head": "admin", "branch": None}
         else:
             raise HTTPException(status_code=401, detail="Invalid credentials")
@@ -488,7 +472,7 @@ def get_ai_advisor_insights(branch: Optional[str] = Query(None)):
 
     facts = {}
     try:
-        conn = connect(host="localhost", user="root", password="1234", database="FinSight")
+        conn = get_conn()
         cursor = conn.cursor(dictionary=True)
 
         # Fact gathering queries...
@@ -583,12 +567,7 @@ def get_optimized_route(
     try:
         branch_location = {"id": "BRANCH", "name": f"Branch {branch}", "lat": 23.1815, "lon": 85.3055}
 
-        conn = connect(
-            host="localhost",
-            user="root",
-            password="1234",
-            database="FinSight"
-        )
+        conn = get_conn()
         cursor = conn.cursor(dictionary=True)
         
         client_query = """
